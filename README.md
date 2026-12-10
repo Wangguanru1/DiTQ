@@ -12,6 +12,8 @@ Use Python 3.10+ and CUDA-enabled PyTorch. Run from the repository root.
 python -m pip install -r requirements.txt
 ```
 
+The scripts download the official [DiT-XL/2 256×256](https://dl.fbaipublicfiles.com/DiT/models/DiT-XL-2-256x256.pt) or [DiT-XL/2 512×512](https://dl.fbaipublicfiles.com/DiT/models/DiT-XL-2-512x512.pt) checkpoint to `pretrained_models/` on first use. For a manual download, place the file in that directory.
+
 Calibrate and run W4A4 at 256×256 with 100 denoising steps.
 
 ```bash
@@ -26,7 +28,7 @@ python collect_channel_topk_stats.py --image-size 256 --num-sampling-steps 100 \
 bash scripts/quant_main_256.sh --variance_path cali_data/outliers_256_100.pth
 ```
 
-Weights download on first use. Samples and permutation indices are saved under `results/`. For 512×512, calibrate with `--image-size 512` and use `scripts/quant_main_512.sh`.
+Samples and permutation indices are saved under `results/`. For 512×512, calibrate with `--image-size 512` and use `scripts/quant_main_512.sh`.
 
 ## Inference with saved permutations
 

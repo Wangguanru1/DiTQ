@@ -26,7 +26,7 @@ python collect_channel_topk_stats.py --image-size 256 --num-sampling-steps 100 \
 bash scripts/quant_main_256.sh --variance_path cali_data/outliers_256_100.pth
 ```
 
-Weights download on first use. Samples and permutation indices are saved under `results/`. For 512×512, calibrate with `--image-size 512 --num-sampling-steps 50` and use `scripts/quant_main_512.sh`.
+Weights download on first use. Samples and permutation indices are saved under `results/`. For 512×512, calibrate with `--image-size 512` and use `scripts/quant_main_512.sh`.
 
 ## Inference with saved permutations
 
@@ -41,7 +41,6 @@ bash scripts/quant_main_256.sh \
 
 Replace `PREVIOUS_RUN` with the directory name of your earlier run. The script skips permutation calculation, quantizes the weights at startup, and writes the image grid to `results/inference_256/sample.png`.
 
-The 512×512 preset uses GPTQ by default and still needs its calibration data when reusing permutations.
 
 ## Scope
 

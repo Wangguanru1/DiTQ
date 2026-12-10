@@ -28,6 +28,21 @@ bash scripts/quant_main_256.sh --variance_path cali_data/outliers_256_100.pth
 
 Weights download on first use. Samples and permutation indices are saved under `results/`. For 512×512, calibrate with `--image-size 512 --num-sampling-steps 50` and use `scripts/quant_main_512.sh`.
 
+## Inference with saved permutations
+
+Reuse the permutation file and outlier statistics from a previous 256×256, 100-step W4A4 run.
+
+```bash
+bash scripts/quant_main_256.sh \
+  --permutation_matrix_path results/PREVIOUS_RUN/timestep_permutation_matrix_256_128_100.pth \
+  --variance_path cali_data/outliers_256_100.pth \
+  --experiment-dir results/inference_256
+```
+
+Replace `PREVIOUS_RUN` with the directory name of your earlier run. The script skips permutation calculation, quantizes the weights at startup, and writes the image grid to `results/inference_256/sample.png`.
+
+The 512×512 preset uses GPTQ by default and still needs its calibration data when reusing permutations.
+
 ## Scope
 
 Based on [DiT](https://github.com/facebookresearch/DiT), [Q-DiT](https://github.com/Juanerx/Q-DiT), [GPTQ](https://github.com/IST-DASLab/gptq), and [QuaRot](https://github.com/spcl/QuaRot). See the [DiT license](licenses/DiT.txt) and [GPTQ license](licenses/GPTQ.txt).

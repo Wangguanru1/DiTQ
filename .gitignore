@@ -1,0 +1,33 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# macOS metadata and local credentials
+.DS_Store
+._*
+.env
+.env.*
+
+# Weights, calibration data and generated outputs
+pretrained_models/
+sd-vae-ft-*/
+cali_data/
+activation/
+results*/
+saved/
+samples/
+channel_top1pct_analysis/
+kl_analysis/
+curve_pics/
+.curve_pics/
+evaluations/reference_batch/
+evaluations/classify_image_graph_def.pb
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.log
